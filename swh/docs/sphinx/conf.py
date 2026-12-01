@@ -47,6 +47,7 @@ extensions = [
     "sphinx_celery.setting_crossref",
     "sphinx_carousel.carousel",
     "sphinx_design",
+    "sphinx_copybutton",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -238,6 +239,11 @@ redirects = {
     "devel/swh-web/uri-scheme-identifiers": "uri-scheme-swhids.html",
 }
 
+# strip bash prompts from code block when copying content
+copybutton_prompt_text = r"^.*\$ "
+copybutton_prompt_is_regexp = True
+# allow to copy multiline command when prefixed by prompt
+copybutton_line_continuation_character = "\\"
 
 # -- autodoc configuration ----------------------------------------------
 autodoc_default_flags = [

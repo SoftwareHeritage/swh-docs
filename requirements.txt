@@ -8,6 +8,7 @@ setuptools  # required for sphinxcontrib-images when installing with uv
 sphinxcontrib-mermaid
 sphinxcontrib-programoutput
 sphinx-carousel
+sphinx-copybutton
 sphinx-design
 sphinx-reredirects
 pydata-sphinx-theme
