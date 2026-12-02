@@ -51,21 +51,21 @@ package manager.
           fuse3 libfuse3-dev libleveldb-dev \
           git myrepos graphviz plantuml inkscape \
           postgresql libpq-dev cassandra redis-server \
-          protobuf-compiler
+          protobuf-compiler libicu-dev
 
   .. tab-item:: Fedora
     :sync: fedora
 
     .. code-block:: console
 
-      sudo dnf -y group install c-development
+      sudo dnf -y group install c-development-tools
 
       sudo dnf -y install \
           pkgconf-pkg-config lzip rsync python3.11 \
           python3.11-devel systemd-devel subversion-devel libffi-devel \
           librdkafka fuse3 fuse3-devel leveldb-devel git myrepos graphviz \
           plantuml inkscape postgresql-server postgresql-contrib libpq \
-          libpq-devel redis protobuf-compiler
+          libpq-devel redis protobuf-compiler git myrepos which libicu-devel
 
     Install Java-specific repository and JDK
 
@@ -204,7 +204,7 @@ You must install its latest classic version using this command:
 
     .. code-block:: console
 
-       sudo corepack enable
+       sudo corepack enable && yes | yarn
 
   .. tab-item:: Fedora
     :sync: fedora
@@ -218,7 +218,7 @@ You must install its latest classic version using this command:
 
     .. code-block:: console
 
-      sudo corepack enable
+      sudo corepack enable && yes | yarn
 
 Some |swh| packages like :ref:`swh-graph <swh-graph>` also require the ``rust`` compiler, you can download and
 install it using the command below:
@@ -226,6 +226,7 @@ install it using the command below:
 .. code-block:: console
 
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    source "$HOME/.cargo/env"
 
 for more details, see the `rust documentation <https://rust-lang.org/tools/install/>`__
 
@@ -359,7 +360,7 @@ Create a Python virtual environment:
 
 .. code-block:: console
 
-    ~$ python3 -m venv swh
+    ~$ python3.11 -m venv swh || python3 -m venv swh
     ~$ source swh/bin/activate
     (swh) ~$
 
@@ -367,7 +368,6 @@ From the ``swh-environment`` repository, checkout all |swh| source repositories:
 
 .. code-block:: console
 
-    (swh) ~$ pip install pre-commit
     (swh) ~$ cd swh-environment
     (swh) ~/swh-environment$ ./bin/update
 
