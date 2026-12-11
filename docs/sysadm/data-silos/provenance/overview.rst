@@ -37,8 +37,8 @@ The provenance needs 2 datasets:
 
 - complemented by the following "versioned" graph files:
 
-   - graph.pthash
-   - graph.pthash.order
+   - graph.fmphgo (or graph.pthash with older graphs)
+   - graph.fmphgo.order (or graph.pthash.order with older graphs)
    - graph.node2swhid.bin
    - graph.node2type.bin
    - graph.nodes.count.txt
