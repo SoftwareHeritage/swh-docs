@@ -36,8 +36,7 @@ Below is an example configuration that:
 * Creates pull requests for detected updates.
 * Automatically merges eligible pull requests.
 
-Example ``renovate.json`` (meaning configuration details into `renovate documentation page <https://docs.renovatebot.com/configuration-options/>`_
- :
+Example ``renovate.json`` (see the `renovate documentation page <https://docs.renovatebot.com/configuration-options/>`_ for configuration details):
 
 .. code-block:: json
 
@@ -120,7 +119,7 @@ To do so, edit the following file:
 
 .. code-block:: text
 
-   swh-charts/cluster-components/values/archive-staging-rke2.yaml
+   swh-charts/cluster-components/values/admin-rke2.yaml
 
 Add the repository path to the ``repositories`` list under the ``renovate`` configuration.
 
@@ -128,20 +127,30 @@ Example:
 
 .. code-block:: yaml
 
-   renovate:
-     enabled: true
-     # Name of the Kubernetes Secret containing sensitive variables
-     secretName: renovate-cronjob-secret
-     gitlabEndpoint: https://gitlab.softwareheritage.org/api/v4
-     # Run every 15 minutes
-     schedule: "*/15 * * * *"
-     cachedir:
-       enabled: true
-     # Repositories to scan for updates
-     repositories:
-       - swh/infra/ci-cd/swh-charts
-       - swh/devel/swh-osporadar-deployment
-       - swh/infra/swh-static-websites
+  renovate:
+    enabled: true
+    # Name of the Kubernetes Secret containing sensitive variables
+    secretName: renovate-cronjob-secret
+    gitlabEndpoint: https://gitlab.softwareheritage.org/api/v4
+    cachedir:
+      enabled: true
+    # Where is stored the centralized renovate configuration
+    renovateExtends: "local>swh/infra/sysadm-environment:renovate.json"
+    # Renovate cronjob instances
+    deployments:
+      docker-apps:
+        schedule: @weekly
+        # Repositories to scan for updates
+        repositories:
+          - swh/infra/swh-apps
+      helm-apps:
+        schedule: "*/15 * * * *"
+        # Repositories to scan for updates
+        repositories:
+          - swh/infra/ci-cd/swh-charts
+          - swh/devel/swh-osporadar-deployment
+          - swh/infra/swh-static-websites
+
 
 Make sure to use the correct GitLab repository path, without including the GitLab instance URL.
 
