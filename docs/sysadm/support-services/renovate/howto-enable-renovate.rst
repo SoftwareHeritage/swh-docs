@@ -139,7 +139,7 @@ Example:
     # Renovate cronjob instances
     deployments:
       docker-apps:
-        schedule: @weekly
+        schedule: "@weekly"
         # Repositories to scan for updates
         repositories:
           - swh/infra/swh-apps
