@@ -25,4 +25,4 @@ On a kafka node or on ``getty.internal.softwareheritage.org``, execute
         --alter \
         --add-config "SCRAM-SHA-256=[iterations=8192,password=$new_password],SCRAM-SHA-512=[password=$new_password]" \
         --entity-type users \
-        --entity-name "$new_password"
+        --entity-name "$user_login"
