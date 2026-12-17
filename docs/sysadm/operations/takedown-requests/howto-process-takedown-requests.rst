@@ -208,7 +208,7 @@ Blocking any future ingestion of an origin
 
 A couple of options are available to interact with blocking requests:
 
-The blocking commands are available in the `swh-toolbox` pod.
+The blocking commands are available in the `alter` pod.
 
 We can block origins while waiting for the takedown request to be validated by data
 officer:
@@ -260,7 +260,7 @@ Masking an origin
 
 A couple of options are available to interact with masking requests:
 
-The masking commands are available in the `swh-toolbox` pod.
+The masking commands are available in the `swh-alter` pod.
 
 We can mask origins while waiting for the takedown request to be validated by
 data officer:
