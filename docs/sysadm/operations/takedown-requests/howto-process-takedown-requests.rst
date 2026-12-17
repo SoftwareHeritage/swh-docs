@@ -255,3 +255,54 @@ If a specific origin must be removed in a request:
    swh storage blocking list-requests
    swh storage blocking update-objects $BLOCKING_REQUEST_ID non-blocked
 
+Masking an origin
+~~~~~~~~~~~~~~~~~
+
+A couple of options are available to interact with masking requests:
+
+The masking commands are available in the `swh-toolbox` pod.
+
+We can mask origins while waiting for the takedown request to be validated by
+data officer:
+
+.. code::
+
+   export SWH_CONFIG_FILENAME=/etc/swh/config-masking.yml
+   swh storage masking new-request $IDENTIFIER
+
+
+If the masking request is related to a takedown request, the same identifier can be
+used. A text editor is opened to ask for a reason (usually provided in the alteration
+requests ui). For example, 'outdated personal information', 'copyright violation'.
+
+Note that the masking request will have its own id outputted from the previous
+command. Let's call it ``$MASKING_REQUEST_ID`` in the following chapters.
+
+Updating a masked origin
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code::
+
+   swh storage masking update-objects $MASKING_REQUEST_ID restricted
+
+
+Enter the list of origins to block on stdin and `CTRL+d` to end. A "commit" message is
+asked to explain the operation for example "added origins".
+
+Unmasking an origin
+~~~~~~~~~~~~~~~~~~~
+
+A request can be completely disabled with:
+
+.. code::
+
+   swh storage masking clear-requests $MASKING_REQUEST_ID
+
+
+If a specific origin must be removed in a request:
+
+.. code::
+
+   swh storage masking list-requests
+   swh storage masking update-objects $MASKING_REQUEST_ID visible
+
