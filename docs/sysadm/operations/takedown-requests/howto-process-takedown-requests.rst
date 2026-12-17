@@ -223,12 +223,16 @@ If the blocking request is related to a takedown request, the same identifier ca
 used. A text editor is opened to ask for a reason (usually provided in the alteration
 requests ui). For example, 'outdated personal information', 'copyright violation'.
 
+Note that the blocking request will have its own id outputted from the
+previous command. Let's call it ``$BLOCKING_REQUEST_ID`` in the following
+chapters.
+
 Updating a blocked origin
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code::
 
-   swh storage blocking update-objects $IDENTIFIER blocked
+   swh storage blocking update-objects $BLOCKING_REQUEST_ID blocked
 
 
 Enter the list of origins to block on stdin and `CTRL+d` to end. A "commit"
@@ -241,7 +245,7 @@ A request can be completely disabled with:
 
 .. code::
 
-   swh storage blocking clear-requests $IDENTIFIER
+   swh storage blocking clear-requests $BLOCKING_REQUEST_ID
 
 
 If a specific origin must be removed in a request:
@@ -249,4 +253,5 @@ If a specific origin must be removed in a request:
 .. code::
 
    swh storage blocking list-requests
-   swh storage blocking update-objects $IDENTIFIER non-blocked
+   swh storage blocking update-objects $BLOCKING_REQUEST_ID non-blocked
+
