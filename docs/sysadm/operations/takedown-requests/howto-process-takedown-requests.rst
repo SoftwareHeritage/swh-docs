@@ -43,28 +43,30 @@ The `alter` configuration uses dedicated deletion allowed ingress endpoints.
 How to perform a takedown request
 ---------------------------------
 
-In the following, we will see how to process a takedown request from the reception up to
-the response after having processed the requests.
+In the following, we will see how to process a takedown request from the
+reception up to the response after having processed the requests.
 
 Prerequisite
 ~~~~~~~~~~~~
 
-- Received an email in tdn tech mailbox from management asking for the removal of:
+- Received an email in tdn tech mailbox from management asking for the removal
+  of:
   - one or several origins
   - a SWHID to a specific object
 
 - A running `swh-graph` instance
 
-- A storage database (postgresql) with the reference tables populated since the last
-  swh-graph update
+- A storage database (postgresql) with the reference tables populated since
+  the last swh-graph update
 
 Procedure for the SWH environment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Prior to the actual removal, it's preferable to clone the pod. The removal process can
-be long, so this will avoid the pod being redeployed if some new version is deploying in
-the infra during the removal process. In the same way, that process is interactive. It
-checks what needs to be removed and asks for your validation to trigger the removal.
+Prior to the actual removal, it's preferable to clone the pod. The removal
+process can be long, so this will avoid the pod being redeployed if some new
+version is deploying in the infra during the removal process. In the same way,
+that process is interactive. It checks what needs to be removed and asks for
+your validation to trigger the removal.
 
 - Clone the current `alter` pod
 
@@ -98,8 +100,8 @@ Remove the content
 
 Commands will be launched from the (cloned) `alter` pod:
 
-- Define the request identifier, use `requester-uniq-id` which is the uuid from the
-  alteration requests UI. The pattern matches the following
+- Define the request identifier, use `requester-uniq-id` which is the uuid
+  from the alteration requests UI. The pattern matches the following
   https://archive.softwareheritage.org/admin/alteration/`requester-uniq-id`/
 
 .. code::
@@ -179,8 +181,8 @@ irrelevant mentions (i.e. if no blocked origins, no need for that entry).
 Other commands
 --------------
 
-We focused on the take down process. Some other tools under `swh alter` cli can be used.
-They are shown for documentation purposes.
+We focused on the take down process. Some other tools under `swh alter` cli
+can be used.  They are shown for documentation purposes.
 
 Unless specified otherwise, like the previous command, they should be executed in the
 `alter` pod.
@@ -229,8 +231,8 @@ Updating a blocked origin
    swh storage blocking update-objects $IDENTIFIER blocked
 
 
-Enter the list of origins to block on stdin and `CTRL+d` to end. A "commit" message is
-asked to explain the operation for example "added origins".
+Enter the list of origins to block on stdin and `CTRL+d` to end. A "commit"
+message is asked to explain the operation for example "added origins".
 
 Unblocking an origin
 ~~~~~~~~~~~~~~~~~~~~~
