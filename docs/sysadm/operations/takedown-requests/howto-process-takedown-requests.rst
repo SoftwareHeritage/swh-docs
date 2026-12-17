@@ -319,7 +319,7 @@ Masking:
    FILEPATH_OBJECTS_TO_MASK=/tmp/objects-to-mask
    # Retrieve the list of swhids objects to mask
    swh alter recovery-bundle info --dump-manifest "${recovery_bundle}" | \
-     yq ".swhids[]" > "${FILEPATH_OBJECTS_TO_MASK}"
+     yq -r ".swhids[]" > "${FILEPATH_OBJECTS_TO_MASK}"
    # Then use it as manifest to mask (after creating the request)
    swh storage masking update-objects $MASKING_REQUEST_ID restricted \
      --file "${FILEPATH_OBJECTS_TO_MASK}"
