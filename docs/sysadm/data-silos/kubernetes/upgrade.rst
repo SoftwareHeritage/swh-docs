@@ -17,7 +17,7 @@ time, usually:
 
 .. code-block:: shell
 
-   # kubectl --context $CLUSTER drain $NODE
+   # kubectl --context $CLUSTER drain --delete-emptydir-data --ignore-daemonsets $NODE
 
 - "Upgrading": The actual maintenance operation to perform, e.g. system or
   application updates, hardware replacement, reboot, ...
