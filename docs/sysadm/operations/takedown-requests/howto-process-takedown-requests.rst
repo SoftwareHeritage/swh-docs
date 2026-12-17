@@ -14,7 +14,7 @@ Information
 ------------
 
 The cli used in the following page is documented in the `project documentation
-<https://docs.softwareheritage.org/devel/swh-alter/usage.html>`.
+<https://docs.softwareheritage.org/devel/swh-alter/usage.html>`__.
 
 .. _takedown-requests-pod-deployment:
 
