@@ -306,3 +306,27 @@ If a specific origin must be removed in a request:
    swh storage masking list-requests
    swh storage masking update-objects $MASKING_REQUEST_ID visible
 
+
+What to do when a take down request keep on failing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can always mask all the objects from the origins to remove.
+
+Masking:
+
+.. code::
+
+   FILEPATH_OBJECTS_TO_MASK=/tmp/objects-to-mask
+   # Retrieve the list of swhids objects to mask
+   swh alter recovery-bundle info --dump-manifest "${recovery_bundle}" | \
+     yq ".swhids[]" > "${FILEPATH_OBJECTS_TO_MASK}"
+   # Then use it as manifest to mask (after creating the request)
+   swh storage masking update-objects $MASKING_REQUEST_ID restricted \
+     --file "${FILEPATH_OBJECTS_TO_MASK}"
+
+Another simpler solution is to block the origins.
+
+.. code::
+
+   swh storage blocking update-objects $MASKING_REQUEST_ID restricted \
+     --file "${IDENTIFIER}.origins"
