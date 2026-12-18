@@ -41,3 +41,17 @@ time, usually:
     distributed amongst all nodes of the cluster so services can be migrated
     from other nodes in the cluster.
 
+
+Rolling cluster restart
+-----------------------
+
+A rolling cluster restart mainly consists in applying the above procedure for
+maintenance, one node at a time, upgrading and rebooting each node while it is
+drained and cordoned.
+
+Before moving on to the next node, ensure that:
+
+- Generally speaking, no pods are pending creation on the previous machine that
+  was rebooted;
+- CNPG: each database has replicas, replicas are up-to-date;
+- Kafka: at least 2 KRaft pods remain available.
