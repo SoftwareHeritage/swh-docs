@@ -13,7 +13,7 @@ How to connect to PostgreSQL databases
    as public access) on long running queries on production databases; when in doubt, please make
    sure that you've notified the sysadmin team before using raw database queries. One way to
    reduce the database load for your query is to use `TABLESAMPLE
-   <https://www.postgresql.org/docs/current/sql-select.html#:~:text=of%20the%20table.-,TABLESAMPLE,-sampling_method%20(%20argument>`__.
+   <https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM>`__.
    For example, you can add ``TABLESAMPLE SYSTEM (0.05)`` before the ``WHERE`` clause to sample
    a random 0.05% of the blocks in the table.
 
@@ -162,7 +162,8 @@ The `guest` password is `guest`.
 Sample |pgpass|
 ---------------
 
-.. note:: The |pgpass| file is needed for read-write access to databases.
+.. note:: The |pgpass| file is needed for read-write access to databases, and is also convenient
+   for read-only access with `psql`, so you don't have to retype the password.
 
 ::
 
