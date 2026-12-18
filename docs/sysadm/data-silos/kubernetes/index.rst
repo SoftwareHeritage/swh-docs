@@ -4,4 +4,4 @@ Kubernetes
 ==========
 
 .. toctree::
-   upgrade
+   maintenance
